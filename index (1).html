@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExlireAuth — Script Protection</title>
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--line:#292929;--muted:#929292;--white:#f5f5f5;--soft:#c9c9c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#0b0b0b;display:flex;flex-direction:column;gap:26px}
+.brand{font-weight:900;font-size:21px;letter-spacing:-.8px;padding:0 12px}.brand span{color:#777}
+.workspace{margin:0 8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#101010;color:#ddd}.workspace small{display:block;color:var(--muted);margin-bottom:6px}
+.nav-label{font-size:10px;color:#707070;letter-spacing:1.4px;padding:0 12px;margin-bottom:8px}
+nav{display:grid;gap:4px}nav button{border:0;text-align:left;padding:11px 12px;border-radius:8px;background:transparent;color:#aaa}
+nav button:hover,nav button.active{background:#1d1d1d;color:#fff}nav button .ico{display:inline-block;width:24px;color:#777}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:16px 10px;color:#777;font-size:12px}
+main{min-width:0}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}
+.crumb{color:#858585}.top-actions{display:flex;gap:10px;align-items:center}.avatar{width:30px;height:30px;border:1px solid #555;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.content{max-width:1240px;margin:auto;padding:36px 34px 70px}.eyebrow{color:#858585;text-transform:uppercase;font-size:10px;letter-spacing:1.7px}
+h1{font-size:32px;letter-spacing:-1.2px;margin:9px 0 8px}h2{font-size:17px;margin:0 0 6px}p.sub{margin:0;color:var(--muted);line-height:1.6}
+.header-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.btn{border:1px solid #eee;background:#f5f5f5;color:#090909;padding:10px 15px;border-radius:7px;font-weight:700}
+.btn:hover{background:#dcdcdc}.btn.ghost{background:#111;color:#eee;border-color:#393939}.btn.ghost:hover{background:#202020}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:24px 0}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px}
+.stat{padding:17px}.stat label{color:#888;font-size:12px}.stat strong{display:block;font-size:27px;margin-top:9px;letter-spacing:-1px}.delta{color:#aaa;font-size:11px;margin-top:4px}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:14px}
+.panel{padding:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.muted{color:var(--muted)}
+.list{display:grid;gap:0}.item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #242424}.item:first-child{border-top:0}
+.item-title{font-weight:650}.item-meta{font-size:12px;color:#888;margin-top:5px}.tag{border:1px solid #393939;color:#cfcfcf;padding:4px 8px;border-radius:20px;font-size:11px;white-space:nowrap}.tag.ok{background:#f0f0f0;color:#111;border-color:#f0f0f0}
+.activity{display:grid;gap:16px}.activity-row{display:flex;gap:11px;align-items:flex-start}.dot{width:7px;height:7px;border-radius:50%;background:#eee;margin-top:6px;flex:none}.activity-row p{margin:0;color:#ddd;font-size:12px;line-height:1.5}.activity-row small{display:block;color:#777;margin-top:3px}
+.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;margin:18px 0}.search{background:#101010;border:1px solid #333;color:white;padding:10px 12px;border-radius:7px;min-width:220px;outline:none}.search:focus,input:focus{border-color:#aaa}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:570px}.table th{text-align:left;color:#777;font-size:11px;font-weight:600;padding:12px;border-bottom:1px solid #333}.table td{padding:14px 12px;border-bottom:1px solid #242424;color:#ddd}.empty{padding:28px;color:#888;text-align:center}
+.form-row{display:grid;gap:7px;margin:14px 0}.form-row label{font-size:12px;color:#aaa}.form-row input,.form-row select{width:100%;background:#0a0a0a;color:white;border:1px solid #333;padding:11px;border-radius:7px}
+.modal-back{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:5}.modal-back.show{display:grid}.modal{width:min(430px,100%);background:#121212;border:1px solid #444;border-radius:12px;padding:22px;box-shadow:0 20px 80px #000}.modal h2{margin-bottom:18px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;right:22px;bottom:22px;background:#eee;color:#111;padding:12px 16px;border-radius:8px;display:none;z-index:10}.toast.show{display:block}
+footer{margin-top:30px;color:#555;font-size:11px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:14px;gap:12px}.brand{padding:0 4px}.workspace,.sidebar-bottom,.nav-label{display:none}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:9px}.topbar{padding:0 18px}.content{padding:25px 18px}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.header-row{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){h1{font-size:27px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.search{min-width:0;width:100%}.toolbar{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">EXLIRE<span>AUTH</span></div>
+<div class="workspace"><small>ESPACE DE TRAVAIL</small><b>Mon espace</b></div>
+<div><div class="nav-label">MENU PRINCIPAL</div><nav id="nav">
+<button class="active" data-page="overview"><span class="ico">◫</span>Vue d'ensemble</button>
+<button data-page="projects"><span class="ico">▦</span>Projets</button>
+<button data-page="scripts"><span class="ico">⌘</span>Scripts</button>
+<button data-page="licenses"><span class="ico">◇</span>Clés de licence</button>
+<button data-page="analytics"><span class="ico">▥</span>Statistiques</button>
+</nav></div>
+<div><div class="nav-label">CONFIGURATION</div><nav><button data-page="settings"><span class="ico">⚙</span>Paramètres</button><button data-page="docs"><span class="ico">▤</span>Documentation</button></nav></div>
+<div class="sidebar-bottom">EXLIREAUTH · PREVIEW 1.0<br><br>Interface de démonstration</div>
+</aside>
+<main>
+<div class="topbar"><div class="crumb">Espace de travail <span class="muted">/</span> <b id="crumb">Vue d'ensemble</b></div><div class="top-actions"><span class="muted">Compte démo</span><div class="avatar">E</div></div></div>
+<div class="content">
+<section class="section active" id="overview">
+<div class="header-row"><div><div class="eyebrow">TABLEAU DE BORD</div><h1>Vue d'ensemble</h1><p class="sub">Gérez vos projets, scripts et licences depuis un seul endroit.</p></div><button class="btn" onclick="openModal('project')">＋ Nouveau projet</button></div>
+<div class="stats">
+<div class="stat"><label>Projets</label><strong id="statProjects">2</strong><div class="delta">Dans votre espace</div></div>
+<div class="stat"><label>Scripts</label><strong id="statScripts">3</strong><div class="delta">Tous projets confondus</div></div>
+<div class="stat"><label>Clés actives</label><strong id="statKeys">18</strong><div class="delta">Licences valides</div></div>
+<div class="stat"><label>Exécutions</label><strong>1,284</strong><div class="delta">Données de démonstration</div></div>
+</div>
+<div class="grid-main">
+<div class="panel"><div class="panel-head"><div><h2>Projets récents</h2><div class="muted">Vos projets en cours</div></div><button class="btn ghost" onclick="showPage('projects')">Tout voir</button></div><div class="list" id="recentProjects"></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Activité récente</h2><div class="muted">Événements de démonstration</div></div></div><div class="activity"><div class="activity-row"><span class="dot"></span><p>Projet <b>Exlire Main</b> consulté<small>Il y a quelques minutes</small></p></div><div class="activity-row"><span class="dot"></span><p>3 clés de licence créées<small>Il y a 2 heures</small></p></div><div class="activity-row"><span class="dot"></span><p>Script <b>Loader</b> mis à jour<small>Hier</small></p></div></div></div>
+</div>
+</section>
+<section class="section" id="projects"><div class="header-row"><div><div class="eyebrow">ORGANISATION</div><h1>Projets</h1><p class="sub">Regroupez vos scripts et leurs clés de licence.</p></div><button class="btn" onclick="openModal('project')">＋ Nouveau projet</button></div><div class="panel"><div class="toolbar"><input class="search" placeholder="Rechercher un projet..." oninput="filterRows('projectRows',this.value)"></div><div class="table-wrap"><table class="table"><thead><tr><th>NOM</th><th>SCRIPTS</th><th>CLÉS</th><th>STATUT</th></tr></thead><tbody id="projectRows"></tbody></table></div></div></section>
+<section class="section" id="scripts"><div class="header-row"><div><div class="eyebrow">PROTECTION</div><h1>Scripts</h1><p class="sub">Centralisez les scripts associés à vos projets.</p></div><button class="btn" onclick="openModal('script')">＋ Nouveau script</button></div><div class="panel"><div class="toolbar"><input class="search" placeholder="Rechercher un script..." oninput="filterRows('scriptRows',this.value)"></div><div class="table-wrap"><table class="table"><thead><tr><th>NOM</th><th>PROJET</th><th>VERSION</th><th>STATUT</th></tr></thead><tbody id="scriptRows"></tbody></table></div></div></section>
+<section class="section" id="licenses"><div class="header-row"><div><div class="eyebrow">ACCÈS</div><h1>Clés de licence</h1><p class="sub">Suivez les licences et leur état.</p></div><button class="btn" onclick="openModal('key')">＋ Générer des clés</button></div><div class="panel"><div class="toolbar"><input class="search" placeholder="Rechercher une clé..." oninput="filterRows('keyRows',this.value)"></div><div class="table-wrap"><table class="table"><thead><tr><th>CLÉ</th><th>PROJET</th><th>EXPIRATION</th><th>ÉTAT</th></tr></thead><tbody id="keyRows"></tbody></table></div></div></section>
+<section class="section" id="analytics"><div class="eyebrow">APERÇU</div><h1>Statistiques</h1><p class="sub">Indicateurs d'activité — valeurs fictives pour la prévisualisation.</p><div class="stats"><div class="stat"><label>Exécutions aujourd'hui</label><strong>86</strong></div><div class="stat"><label>Cette semaine</label><strong>512</strong></div><div class="stat"><label>Clés valides</label><strong>18</strong></div><div class="stat"><label>Taux de validation</label><strong>94%</strong></div></div><div class="panel"><h2>Activité des 7 derniers jours</h2><div style="height:150px;display:flex;align-items:end;gap:12px;padding:18px 5px 0;border-bottom:1px solid #333"><div style="height:40%;flex:1;background:#777;border-radius:4px 4px 0 0"></div><div style="height:65%;flex:1;background:#aaa;border-radius:4px 4px 0 0"></div><div style="height:50%;flex:1;background:#888;border-radius:4px 4px 0 0"></div><div style="height:85%;flex:1;background:#eee;border-radius:4px 4px 0 0"></div><div style="height:58%;flex:1;background:#999;border-radius:4px 4px 0 0"></div><div style="height:72%;flex:1;background:#bbb;border-radius:4px 4px 0 0"></div><div style="height:94%;flex:1;background:#eee;border-radius:4px 4px 0 0"></div></div><div class="muted" style="display:flex;justify-content:space-between;padding-top:10px;font-size:11px"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div></div></section>
+<section class="section" id="settings"><div class="eyebrow">COMPTE</div><h1>Paramètres</h1><p class="sub">Préférences de votre espace ExlireAuth.</p><div class="panel" style="margin-top:22px;max-width:620px"><h2>Profil</h2><div class="form-row"><label>Nom de l'espace</label><input value="Mon espace" id="workspaceName"></div><div class="form-row"><label>Adresse e-mail</label><input value="demo@exlireauth.local" disabled></div><button class="btn" onclick="toast('Paramètres enregistrés dans cette démo.')">Enregistrer</button></div></section>
+<section class="section" id="docs"><div class="eyebrow">AIDE</div><h1>Documentation</h1><p class="sub">Les bases pour utiliser ExlireAuth.</p><div class="grid-main" style="margin-top:22px"><div class="panel"><h2>1. Créer un projet</h2><p class="sub">Un projet regroupe vos scripts et les clés qui leur donnent accès.</p></div><div class="panel"><h2>2. Ajouter un script</h2><p class="sub">Associez un script à un projet et renseignez sa version.</p></div><div class="panel"><h2>3. Gérer les clés</h2><p class="sub">Créez des clés de démonstration et suivez leur statut.</p></div><div class="panel"><h2>4. Connecter le serveur</h2><p class="sub">La vérification réelle nécessite une API backend et une base de données sécurisée.</p></div></div></section>
+<footer>© 2026 ExlireAuth. Interface de prévisualisation — aucune authentification réelle n'est activée.</footer>
+</div></main></div>
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><h2 id="modalTitle">Créer</h2><div id="modalFields"></div><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Annuler</button><button class="btn" id="modalSave">Créer</button></div></div></div><div class="toast" id="toast"></div>
+<script>
+let projects=[{name:'Exlire Main',scripts:2,keys:12,status:'Actif'},{name:'Test Project',scripts:1,keys:6,status:'Actif'}];
+let scripts=[{name:'Loader',project:'Exlire Main',version:'1.0.0',status:'Actif'},{name:'Main',project:'Exlire Main',version:'1.2.0',status:'Actif'},{name:'Demo',project:'Test Project',version:'0.1.0',status:'Brouillon'}];
+let keys=[{key:'EXL-••••-A82F',project:'Exlire Main',expiry:'À vie',status:'Active'},{key:'EXL-••••-K19P',project:'Exlire Main',expiry:'30 jours',status:'Active'},{key:'EXL-••••-Q44D',project:'Test Project',expiry:'Expirée',status:'Expirée'}];
+const $=id=>document.getElementById(id);
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){ $('statProjects').textContent=projects.length;$('statScripts').textContent=scripts.length;$('statKeys').textContent=keys.length+15;
+$('recentProjects').innerHTML=projects.slice(0,4).map(p=>`<div class="item"><div><div class="item-title">${safe(p.name)}</div><div class="item-meta">${p.scripts} scripts · ${p.keys} clés</div></div><span class="tag ok">${p.status}</span></div>`).join('');
+$('projectRows').innerHTML=projects.map(p=>`<tr><td><b>${safe(p.name)}</b></td><td>${p.scripts}</td><td>${p.keys}</td><td><span class="tag ok">${p.status}</span></td></tr>`).join('');
+$('scriptRows').innerHTML=scripts.map(s=>`<tr><td><b>${safe(s.name)}</b></td><td>${safe(s.project)}</td><td>${safe(s.version)}</td><td><span class="tag">${s.status}</span></td></tr>`).join('');
+$('keyRows').innerHTML=keys.map(k=>`<tr><td><code>${safe(k.key)}</code></td><td>${safe(k.project)}</td><td>${safe(k.expiry)}</td><td><span class="tag ${k.status==='Active'?'ok':''}">${k.status}</span></td></tr>`).join('')}
+function showPage(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let b=document.querySelector(`nav button[data-page="${page}"]`);$('crumb').textContent=b?b.textContent.trim():'Vue d’ensemble';}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function filterRows(id,q){let rows=$(id).querySelectorAll('tr');rows.forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none')}
+function openModal(type){let fields='',title='',save='';
+if(type==='project'){title='Nouveau projet';fields='<div class="form-row"><label>Nom du projet</label><input id="fName" placeholder="Ex : Mon projet"></div>';save=()=>{let n=$('fName').value.trim();if(!n)return toast('Entre un nom de projet.');projects.push({name:n,scripts:0,keys:0,status:'Actif'});closeModal();render();toast('Projet créé dans la démo.')}} 
+if(type==='script'){title='Nouveau script';fields='<div class="form-row"><label>Nom du script</label><input id="fName" placeholder="Ex : Loader"></div><div class="form-row"><label>Projet</label><select id="fProject">'+projects.map(p=>`<option>${safe(p.name)}</option>`).join('')+'</select></div><div class="form-row"><label>Version</label><input id="fVersion" value="1.0.0"></div>';save=()=>{let n=$('fName').value.trim();if(!n)return toast('Entre un nom de script.');let p=$('fProject').value;scripts.push({name:n,project:p,version:$('fVersion').value||'1.0.0',status:'Brouillon'});let pr=projects.find(x=>x.name===p);pr.scripts++;closeModal();render();toast('Script ajouté dans la démo.')}} 
+if(type==='key'){title='Générer des clés';fields='<div class="form-row"><label>Projet</label><select id="fProject">'+projects.map(p=>`<option>${safe(p.name)}</option>`).join('')+'</select></div><div class="form-row"><label>Quantité</label><input id="fAmount" type="number" min="1" max="20" value="1"></div><div class="form-row"><label>Durée</label><select id="fExpiry"><option>30 jours</option><option>7 jours</option><option>À vie</option></select></div>';save=()=>{let p=$('fProject').value,a=Math.max(1,Math.min(20,Number($('fAmount').value)||1));for(let i=0;i<a;i++){let code=Math.random().toString(36).slice(2,6).toUpperCase();keys.push({key:'EXL-'+code+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),project:p,expiry:$('fExpiry').value,status:'Active'})}let pr=projects.find(x=>x.name===p);pr.keys+=a;closeModal();render();toast(a+' clé(s) créée(s) dans la démo.')}} 
+$('modalTitle').textContent=title;$('modalFields').innerHTML=fields;$('modalSave').onclick=save;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show')}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)}
+render();
+</script>
+</body></html>
