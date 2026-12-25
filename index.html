@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>ExlireAuth — Creators</title>
+<style>
+:root{--black:#000;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.topbar{height:76px;border-bottom:1px solid var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);position:sticky;top:0;background:#000;z-index:5}
+.brand{font-weight:900;letter-spacing:.09em;font-size:18px;text-transform:uppercase}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{font-size:13px;font-weight:700;letter-spacing:.04em}
+.nav a.active,.nav a:hover{ text-decoration:underline;text-underline-offset:7px}
+.nav-right{display:flex;gap:18px;align-items:center}
+.login{border:1px solid #fff;padding:10px 16px;font-size:12px;font-weight:800;text-transform:uppercase}
+.menu{display:none;background:#000;color:#fff;border:1px solid #fff;padding:9px 12px}
+main{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:70px 0 90px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;margin:0 0 18px}
+h1{font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-.055em;margin:0;font-weight:950;text-transform:uppercase}
+.intro{max-width:620px;font-size:15px;line-height:1.7;margin:20px 0 40px}
+.toolbar{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:18px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:#000;color:#fff;border:1px solid #fff;padding:11px 16px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.tab[aria-pressed="true"],.tab:hover{background:#fff;color:#000}
+.search{background:#000;color:#fff;border:1px solid #fff;padding:12px 15px;width:min(300px,100%);outline:none}
+.search::placeholder{color:#fff;opacity:1}
+.search:focus{outline:2px solid #fff;outline-offset:3px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:32px 0 16px}
+.section-head h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.count{font-size:11px;border:1px solid #fff;padding:6px 9px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.creator{border:1px solid #fff;padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:background .15s,color .15s}
+.creator:hover{background:#fff;color:#000}
+.creator-top{display:flex;align-items:center;gap:13px}
+.avatar{width:44px;height:44px;border:1px solid currentColor;display:grid;place-items:center;font-weight:950;font-size:15px;flex:none}
+.creator h3{font-size:16px;margin:0 0 5px;font-weight:900}
+.handle{font-size:11px;font-weight:700;letter-spacing:.04em}
+.rank{margin-left:auto;font-size:11px;font-weight:900;border:1px solid currentColor;padding:5px 7px}
+.stats{display:flex;justify-content:space-between;gap:10px;border-top:1px solid currentColor;padding-top:14px;margin-top:24px}
+.stat-label{font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:5px}
+.stat-value{font-size:15px;font-weight:900}
+.empty{border:1px solid #fff;padding:38px;text-align:center;font-size:13px;grid-column:1/-1}
+footer{border-top:1px solid #fff;padding:24px clamp(18px,5vw,76px);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.footer-links{display:flex;gap:20px}
+@media(max-width:760px){
+ .topbar{height:66px}.nav{display:none;position:absolute;top:65px;left:0;right:0;background:#000;border-bottom:1px solid #fff;padding:20px;flex-direction:column;align-items:flex-start;gap:20px}
+ .nav.open{display:flex}.menu{display:block}.login{padding:9px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:52px}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.search{width:100%}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:10px 7px;font-size:9px}.intro{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="ExlireAuth accueil">EXLIRE AUTH</a>
+  <nav class="nav" id="nav">
+    <a href="#">Home</a><a class="active" href="#creators">Creators</a><a href="#docs">Docs</a><a href="#support">Support</a>
+  </nav>
+  <div class="nav-right">
+    <a class="login" href="#login">Log in</a>
+    <button class="menu" id="menu" aria-label="Ouvrir le menu">Menu</button>
+  </div>
+</header>
+<main id="creators">
+  <p class="eyebrow">Community / Directory</p>
+  <h1>Top creators</h1>
+  <p class="intro">Discover the creators featured by ExlireAuth. Explore the directory, search by name, and sort the list by the metric that matters to you.</p>
+  <section class="toolbar" aria-label="Filtres des créateurs">
+    <div class="tabs" role="group" aria-label="Trier les créateurs">
+      <button class="tab" data-sort="executions" aria-pressed="true">Executions</button>
+      <button class="tab" data-sort="scripts" aria-pressed="false">Scripts</button>
+      <button class="tab" data-sort="followers" aria-pressed="false">Followers</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Search creators..." aria-label="Rechercher des créateurs">
+  </section>
+  <div class="section-head">
+    <h2>Creator ranking</h2>
+    <span class="count" id="count">06 CREATORS</span>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+<footer>
+  <span>© 2026 EXLIRE AUTH</span>
+  <div class="footer-links"><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="#support">Support</a></div>
+</footer>
+<script>
+const creators = [
+ {name:"Nova",handle:"@nova",executions:128400,scripts:24,followers:8200},
+ {name:"Aster",handle:"@aster",executions:96400,scripts:18,followers:6100},
+ {name:"Kairo",handle:"@kairo",executions:75200,scripts:31,followers:4900},
+ {name:"Vex",handle:"@vex",executions:61800,scripts:15,followers:3700},
+ {name:"Mira",handle:"@mira",executions:43700,scripts:12,followers:2800},
+ {name:"Onyx",handle:"@onyx",executions:29100,scripts:9,followers:1600}
+];
+let sortBy="executions";
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
+const fmt=n=>new Intl.NumberFormat("en-US").format(n);
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const items=creators.filter(c=>(c.name+" "+c.handle).toLowerCase().includes(q)).sort((a,b)=>b[sortBy]-a[sortBy]);
+ count.textContent=String(items.length).padStart(2,"0")+" CREATORS";
+ grid.innerHTML=items.length?items.map((c,i)=>`
+ <article class="creator">
+  <div class="creator-top"><div class="avatar">${c.name.slice(0,1)}</div><div><h3>${c.name}</h3><div class="handle">${c.handle}</div></div><span class="rank">#${i+1}</span></div>
+  <div class="stats"><div><span class="stat-label">Executions</span><span class="stat-value">${fmt(c.executions)}</span></div><div><span class="stat-label">Scripts</span><span class="stat-value">${fmt(c.scripts)}</span></div><div><span class="stat-label">Followers</span><span class="stat-value">${fmt(c.followers)}</span></div></div>
+ </article>`).join(""):'<div class="empty">No creators found.</div>';
+}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+ sortBy=btn.dataset.sort;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+ render();
+}));
+search.addEventListener("input",render);
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+render();
+</script>
+</body>
+</html>
